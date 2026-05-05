@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f8fbff;
+      --gold: #f3cd5e;
+      --sky: #78b7ff;
+      --deep-sky: #2f67d8;
+      --ink: #1d2b44;
+      --card: rgba(255, 255, 255, 0.84);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #fff0b8 0%, transparent 34%),
+        radial-gradient(circle at 90% 20%, #bfdbff 0%, transparent 30%),
+        linear-gradient(140deg, #fffbe7 0%, #eff7ff 50%, #e8f2ff 100%);
+      padding: 2rem 1rem 3rem;
+    }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      background: rgba(243, 249, 255, 0.88);
+      backdrop-filter: blur(4px);
+    }
+
+    .gate.hidden {
+      display: none;
+    }
+
+
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: min(420px, 92vw);
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 14px 44px rgba(40, 18, 49, 0.2);
+      border: 1px solid #fff;
+      text-align: center;
+    }
+
+    .gate-card h2 {
+      margin-bottom: 0.4rem;
+      color: var(--deep-sky);
+    }
+
+    .gate-card .gate-hint {
+      margin-bottom: 1rem;
+      color: #2e5a9f;
+    }
+
+    .gate-form {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .gate-form input {
+      border: 1px solid #c1d9ff;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font: inherit;
+      outline: none;
+    }
+
+    .gate-form input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(120, 183, 255, 0.3);
+    }
+
+    .gate-form button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      font: inherit;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .gate-msg {
+      min-height: 1.2rem;
+      font-size: 0.92rem;
+      color: #2f67d8;
+    }
+
+    .music-bar {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #fff;
+      border-radius: 14px;
+      padding: 0.45rem 0.6rem;
+      box-shadow: 0 8px 20px rgba(43, 87, 163, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .music-bar button {
+      border: 0;
+      border-radius: 9px;
+      padding: 0.35rem 0.55rem;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+      cursor: pointer;
+    }
+
+    .music-bar span {
+      font-size: 0.82rem;
+      color: #2f67d8;
+    }
+
+    .music-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wrapper {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      animation: fadeIn 0.9s ease;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--deep-sky);
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.7vw, 1.2rem);
+      color: #3f639b;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      border: 1px solid #ffffff;
+      border-radius: 22px;
+      padding: 1.3rem;
+      margin-top: 1.3rem;
+      box-shadow: 0 10px 30px rgba(50, 96, 175, 0.12);
+    }
+
+    h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.7rem;
+      color: #2f67d8;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 280px);
+      gap: 0.9rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      padding-bottom: 0.5rem;
+    }
+
+    .gallery::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .gallery::-webkit-scrollbar-track {
+      background: rgba(191, 219, 255, 0.45);
+      border-radius: 999px;
+    }
+
+    .gallery::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+      border-radius: 999px;
+    }
+
+    .photo {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      transform: translateY(8px);
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+      scroll-snap-align: start;
+    }
+
+    .photo:nth-child(2) { animation-delay: 0.1s; }
+    .photo:nth-child(3) { animation-delay: 0.2s; }
+    .photo:nth-child(4) { animation-delay: 0.3s; }
+
+    .photo img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo p {
+      padding: 0.7rem 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .letter {
+      font-family: "Fraunces", serif;
+      font-size: 1.04rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      background: linear-gradient(180deg, #fffbe8, #edf6ff);
+      border-left: 8px solid var(--gold);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .letter.hidden {
+      display: none;
+    }
+
+    .signature {
+      margin-top: 0.8rem;
+      font-family: "Fraunces", serif;
+      color: #2558a8;
+      font-size: 1.2rem;
+    }
+
+    .letter-controls {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .letter-status {
+      font-size: 0.92rem;
+      color: #3e6aab;
+    }
+
+    .letter-button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+      cursor: pointer;
+    }
+
+    .hint {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #3e6aab;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+  <section class="gate" id="gate">
+    <div class="gate-card">
+      <h2>Enter the password</h2>
+      <p class="gate-hint">Only one password exists.</p>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <label for="pass" style="display:none;">Password</label>
+        <input id="pass" name="pass" type="password" placeholder="Type the password" required />
+        <button type="submit">Unlock</button>
+        <p id="gate-msg" class="gate-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <main class="wrapper">
+    <section class="hero">
+      <h1>To the Baba of My Life</h1>
+      <p class="subtitle">our little moments that i cherished the most</p>
+    </section>
+
+    <section class="section">
+      <h2>Our Photos</h2>
+      <div class="gallery">
+        <article class="photo">
+          <img src="images/00680695-d946-487b-913b-de7ef1153c4e.jpg" alt="Us smiling together" />
+          <p>Memory 01</p>
+        </article>
+        <article class="photo">
+          <img src="images/11cbe298-9cd4-47f2-adef-3089f1a3fc3c.jpg" alt="Holding hands" />
+          <p>Memory 02</p>
+        </article>
+        <article class="photo">
+          <img src="images/35e0eb40-b0d7-4a06-8c48-e7144366a780.jpg" alt="A date memory" />
+          <p>Memory 03</p>
+        </article>
+        <article class="photo">
+          <img src="images/4fce8ba3-2577-467a-9212-fd7ebad537e9.jpg" alt="A soft romantic moment" />
+          <p>Memory 04</p>
+        </article>
+        <article class="photo">
+          <img src="images/568c0f9d-1941-4dff-8f13-5f27acfe0176.jpg" alt="Memory 05" />
+          <p>Memory 05</p>
+        </article>
+        <article class="photo">
+          <img src="images/6039a130-f9fb-4d74-a1d0-924dd2e60c53.jpg" alt="Memory 06" />
+          <p>Memory 06</p>
+        </article>
+        <article class="photo">
+          <img src="images/64900dd6-e1c8-4b32-8c3a-1a3994e4f401.jpg" alt="Memory 07" />
+          <p>Memory 07</p>
+        </article>
+        <article class="photo">
+          <img src="images/6aabd35a-6bea-424c-9fe4-8d646d84f448.jpg" alt="Memory 08" />
+          <p>Memory 08</p>
+        </article>
+        <article class="photo">
+          <img src="images/6f8815ce-139c-4343-9e44-8abf18c798ae.jpg" alt="Memory 09" />
+          <p>Memory 09</p>
+        </article>
+        <article class="photo">
+          <img src="images/786c69aa-3eb1-4427-8909-77cfdb87db2e.jpg" alt="Memory 10" />
+          <p>Memory 10</p>
+        </article>
+        <article class="photo">
+          <img src="images/a86d951f-27ac-4322-8cbc-4cc19a350922.jpg" alt="Memory 11" />
+          <p>Memory 11</p>
+        </article>
+        <article class="photo">
+          <img src="images/b0af4f82-8c46-4dd9-83ac-57c26d94f74f.jpg" alt="Memory 12" />
+          <p>Memory 12</p>
+        </article>
+        <article class="photo">
+          <img src="images/bb85a48c-aa0c-4d4d-947e-be69ed7eb0d7.jpg" alt="Memory 13" />
+          <p>Memory 13</p>
+        </article>
+        <article class="photo">
+          <img src="images/c343a0d8-471c-41a0-a676-3e5c83116a16.jpg" alt="Memory 14" />
+          <p>Memory 14</p>
+        </article>
+        <article class="photo">
+          <img src="images/c44368e7-a150-477e-9262-61892f2f9ff0.jpg" alt="Memory 15" />
+          <p>Memory 15</p>
+        </article>
+        <article class="photo">
+          <img src="images/e9108a6c-a621-48c7-b0cf-fe25b29cbae3.jpg" alt="Memory 16" />
+          <p>Memory 16</p>
+        </article>
+        <article class="photo">
+          <img src="images/ec8e880a-c10f-4406-acfa-2d6de3d3dd70.jpg" alt="Memory 17" />
+          <p>Memory 17</p>
+        </article>
+        <article class="photo">
+          <img src="images/ed1b8da1-2834-4c55-a461-3d33bdc584f7.jpg" alt="Memory 18" />
+          <p>Memory 18</p>
+        </article>
+        <article class="photo">
+          <img src="images/eeb6f702-000b-4e9d-8998-f777e3271fd7.jpg" alt="Memory 19" />
+          <p>Memory 19</p>
+        </article>
+        <article class="photo">
+          <img src="images/efa9e2d7-8df3-410b-92bb-bcc7c30cbdc7.jpg" alt="Memory 20" />
+          <p>Memory 20</p>
+        </article>
+        <article class="photo">
+          <img src="images/f36428b5-7719-4f46-9e97-eb1fc1a2eed5.jpg" alt="Memory 21" />
+          <p>Memory 21</p>
+        </article>
+        <article class="photo">
+          <img src="images/ff45ee62-d802-457a-be07-1937cf6a5550.jpg" alt="Memory 22" />
+          <p>Memory 22</p>
+        </article>
+      </div>
+      <p class="hint">Scroll sideways to see every photo.</p>
+    </section>
+
+    <section class="section">
+      <h2>A Letter From Me</h2>
+      <div class="letter" data-letter>
+        <p>Dear baba,
+
+I thank God for sending someone like you in my life. Thank you for everything you’ve done for me since day one from smallest to grandest. Know that I appreciate everything baba bisag hingaway ko hehehe. I love you always, my love.
+        </p>
+        <p class="signature">Forever Yours,  
+Your Baba</p>
+      </div>
+      <div class="letter hidden" data-letter>
+        <p>Hi baby,
+
+I would like to start this letter answering the question why I like/ love you. Firsty, because you gave me the stability and peace by. I love how you reassure me everytime, bisag nag inoa rako. I love how you see this relationship and try to fix everything bsag aras ka ma pride ko. I love how you care and love the special people around you, espicially your family. I love and accept everything you have and who you are baby.
+        </p>
+        <p class="signature">Forever Yours,  
+Your Baby</p>
+      </div>
+      <div class="letter hidden" data-letter>
+        <p>Hello loveyy,
+
+Thank you for always understanding me and patiently extending your patience everytime I give you headaches hehehe. Thank you for always reminding me to eat on time and to drink water all the time. Thank you for all the love you’ve shown and made me feel. I’ll always be here for you to do the same loveyyy.
+        </p>
+        <p class="signature">Forever Yours,  
+Your Loveyy</p>
+      </div>
+      <div class="letter hidden" data-letter>
+        <p>Dear love,
+
+I know everything that is happening is uncertain but I’d like you to know that I want to share my future with you and only you. Please wait for me babyyy. Promise diko mawa. I just don’t like disobeying my parents and hopefully you understand that baby. Wait for me until I reach my dreams, okemms? I will just be here cheering you while you also reach your dreams and desires of your heart.
+        </p>
+        <p class="signature">Forever yours,  
+Your Love</p>
+      </div>
+      <div class="letter hidden" data-letter>
+        <p>Dear my everything in between,
+
+Hi, hello, hii HHAHHAHAH. I created this to pin my letters for you since I was not able to give you the handwritten letters hehehhe. I hope when reading this letters baby you are reminded of my love for you especially everytime awajon ka nako HAHAHAHAH. I love you always babyy. Take care of urself okayyy? Ayaw kabalaka I’ll take care of my self too.
+        </p>
+        <p class="signature">Forever Yours,  
+Your Yellow</p>
+      </div>
+      <div class="letter-controls">
+        <span class="letter-status" id="letter-status">Letter 1 of 5</span>
+        <button class="letter-button" id="next-letter" type="button">Next Letter</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="music-bar">
+    <button id="music-toggle" type="button">Play Song</button>
+    <span>Love Is - The Ridleys</span>
+  </div>
+  <div class="music-player">
+    <div id="youtube-player"></div>
+  </div>
+
+  <script>
+    const gate = document.getElementById("gate");
+    const form = document.getElementById("gate-form");
+    const passInput = document.getElementById("pass");
+    const message = document.getElementById("gate-msg");
+    const musicToggle = document.getElementById("music-toggle");
+    const letters = Array.from(document.querySelectorAll("[data-letter]"));
+    const nextLetterButton = document.getElementById("next-letter");
+    const letterStatus = document.getElementById("letter-status");
+
+    const validPasswords = ["102825"];
+    let currentLetter = 0;
+    let youtubePlayer = null;
+    let youtubeReady = false;
+    let wantsMusic = false;
+
+    function showLetter(index) {
+      letters.forEach(function (letter, letterIndex) {
+        letter.classList.toggle("hidden", letterIndex !== index);
+      });
+
+      letterStatus.textContent = "Letter " + (index + 1) + " of " + letters.length;
+      nextLetterButton.textContent = index === letters.length - 1 ? "Back to First Letter" : "Next Letter";
+    }
+
+    function setMusicButtonLabel() {
+      musicToggle.textContent = wantsMusic ? "Pause Song" : "Play Song";
+    }
+
+    function playMusic() {
+      wantsMusic = true;
+      setMusicButtonLabel();
+
+      if (youtubeReady && youtubePlayer) {
+        youtubePlayer.playVideo();
+      }
+    }
+
+    function pauseMusic() {
+      wantsMusic = false;
+      setMusicButtonLabel();
+
+      if (youtubeReady && youtubePlayer) {
+        youtubePlayer.pauseVideo();
+      }
+    }
+
+    function unlockSite() {
+      gate.classList.add("hidden");
+      playMusic();
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      youtubePlayer = new YT.Player("youtube-player", {
+        height: "1",
+        width: "1",
+        videoId: "Y7gHD7pCa00",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: "Y7gHD7pCa00",
+          modestbranding: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            youtubeReady = true;
+
+            if (wantsMusic) {
+              youtubePlayer.playVideo();
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              youtubePlayer.playVideo();
+            }
+          }
+        }
+      });
+    };
+
+    const youtubeApiScript = document.createElement("script");
+    youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeApiScript);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const typed = passInput.value.trim().toLowerCase();
+
+      if (validPasswords.includes(typed)) {
+        message.textContent = "";
+        unlockSite();
+      } else {
+        message.textContent = "Not that one, baby. Try our special words.";
+      }
+    });
+
+    musicToggle.addEventListener("click", function () {
+      if (wantsMusic) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    });
+
+    nextLetterButton.addEventListener("click", function () {
+      currentLetter = (currentLetter + 1) % letters.length;
+      showLetter(currentLetter);
+    });
+
+    showLetter(currentLetter);
+    setMusicButtonLabel();
+  </script>
+</body>
+</html>
